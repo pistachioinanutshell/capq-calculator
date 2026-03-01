@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>capq.ai - Fundraising Savings Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        dark: {
+                            900: '#0f172a', // Deep slate
+                            800: '#1e293b',
+                            700: '#334155',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+            transition: transform 0.1s;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        /* Output glow effect */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 antialiased">
+
+    <div class="max-w-2xl w-full bg-dark-800 rounded-2xl shadow-2xl overflow-hidden border border-dark-700">
+        
+        <div class="p-8 text-center border-b border-dark-700">
+            <h1 class="text-3xl font-bold tracking-tight">
+                <span class="text-white">capq</span><span class="text-emerald-500">.ai</span>
+            </h1>
+            <p class="text-gray-400 mt-2">Fundraising Savings Calculator</p>
+        </div>
+
+        <div class="p-8 space-y-10">
+            <div class="space-y-8">
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="font-medium text-gray-300">Target Raise Amount</label>
+                        <span class="text-emerald-400 font-semibold text-lg">$<span id="amountValue">50</span>M</span>
+                    </div>
+                    <input type="range" id="amountSlider" min="10" max="100" value="50" step="1">
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="font-medium text-gray-300">Target Number of LPs</label>
+                        <span class="text-emerald-400 font-semibold text-lg" id="lpValue">200</span>
+                    </div>
+                    <input type="range" id="lpSlider" min="50" max="500" value="200" step="10">
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="font-medium text-gray-300">Expected Raise Duration</label>
+                        <span class="text-emerald-400 font-semibold text-lg"><span id="weeksValue">24</span> Weeks</span>
+                    </div>
+                    <input type="range" id="weeksSlider" min="12" max="52" value="24" step="1">
+                </div>
+            </div>
+
+            <div class="bg-dark-900 rounded-xl p-6 text-center border border-emerald-500/20 relative overflow-hidden">
+                <div class="absolute inset-0 bg-emerald-500/5 blur-3xl rounded-full"></div>
+                
+                <div class="relative z-10 space-y-4">
+                    <div>
+                        <p class="text-gray-400 text-sm uppercase tracking-wider mb-1">You save</p>
+                        <h2 class="text-5xl font-bold text-white text-glow"><span id="hoursSaved">0</span> <span class="text-2xl text-emerald-400">Hours</span></h2>
+                        <p class="text-gray-400 text-sm mt-1">of Grunt Work</p>
+                    </div>
+                    
+                    <div class="w-16 h-px bg-dark-700 mx-auto"></div>
+
+                    <div>
+                        <p class="text-gray-400 text-sm uppercase tracking-wider mb-1">Close your fund</p>
+                        <h2 class="text-4xl font-bold text-white text-glow"><span id="weeksFaster">0</span> <span class="text-xl text-emerald-400">Weeks</span></h2>
+                        <p class="text-gray-400 text-sm mt-1">Faster</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-dark-700/30 rounded-xl p-6 border border-dark-700">
+                <h3 class="text-lg font-semibold text-white mb-4 text-center">Get your custom Fundraising Playbook & Join our Private GP Community</h3>
+                <form id="leadForm" class="space-y-4" onsubmit="event.preventDefault(); alert('Form submitted! Ready for backend integration.');">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <input type="url" placeholder="LinkedIn URL" required
+                                class="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Work Email" required
+                                class="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-3 pt-2">
+                        <input type="checkbox" id="activelyRaising" class="w-5 h-5 accent-emerald-500 bg-dark-900 border-dark-700 rounded cursor-pointer">
+                        <label for="activelyRaising" class="text-gray-300 text-sm cursor-pointer">I am actively raising</label>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 mt-4 shadow-lg shadow-emerald-500/25">
+                        Get My Playbook
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get DOM Elements
+        const amountSlider = document.getElementById('amountSlider');
+        const amountValue = document.getElementById('amountValue');
+        
+        const lpSlider = document.getElementById('lpSlider');
+        const lpValue = document.getElementById('lpValue');
+        
+        const weeksSlider = document.getElementById('weeksSlider');
+        const weeksValue = document.getElementById('weeksValue');
+        
+        const hoursSavedDisplay = document.getElementById('hoursSaved');
+        const weeksFasterDisplay = document.getElementById('weeksFaster');
+
+        // Calculation Logic
+        function calculateSavings() {
+            // Get current slider values
+            const amount = parseInt(amountSlider.value);
+            const lps = parseInt(lpSlider.value);
+            const weeks = parseInt(weeksSlider.value);
+
+            // Update UI Labels
+            amountValue.textContent = amount;
+            lpValue.textContent = lps;
+            weeksValue.textContent = weeks;
+
+            // Math Logic
+            // - Fixed savings 10 hrs/week for Outreach
+            const outreachSavings = 10 * weeks;
+            
+            // - 2 hrs/LP for AI Matching & Research
+            const researchSavings = 2 * lps;
+            
+            // - 4 hrs/LP for AI Data Room & Auto-NDA
+            const dataRoomSavings = 4 * lps;
+
+            const totalHoursSaved = outreachSavings + researchSavings + dataRoomSavings;
+            
+            // Assuming a standard 40-hour work week to calculate "weeks faster"
+            const weeksFaster = (totalHoursSaved / 40).toFixed(1);
+
+            // Animate / Update Result Displays
+            hoursSavedDisplay.textContent = totalHoursSaved.toLocaleString('en-US');
+            weeksFasterDisplay.textContent = weeksFaster;
+        }
+
+        // Add Event Listeners to Sliders
+        [amountSlider, lpSlider, weeksSlider].forEach(slider => {
+            slider.addEventListener('input', calculateSavings);
+        });
+
+        // Initial calculation on load
+        calculateSavings();
+    </script>
+</body>
+</html>
